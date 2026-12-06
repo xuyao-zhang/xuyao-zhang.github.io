@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A(25,12,10) = 28: settling an open value in coding theory — Xuyao Zhang</title>
+  <meta name="description" content="A computer-assisted proof that A(25,12,10) = 28, closing the interval 28–36 listed in the table of bounds for binary constant weight codes." />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1 class="site-title">A(25,12,10) = 28: settling an open value in coding theory</h1>
+      <p class="site-subtitle">Xuyao Zhang &middot; 6 December 2026</p>
+      <nav class="site-links" aria-label="Post links">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="https://doi.org/10.5281/zenodo.24893067" target="_blank" rel="noopener noreferrer">Zenodo (DOI)</a>
+        <span class="sep">/</span>
+        <a href="https://github.com/xuyao-zhang/A25-12-10-exact-28" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        <span class="sep">/</span>
+        <a href="a25-12-10/proof_en.html">Full proof</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="callout">
+          <strong>Result.</strong> The largest binary code of length 25 and constant weight 10 with minimum
+          distance 12 has exactly <strong>28</strong> codewords: A(25,12,10) = 28. The exact value was
+          previously unknown; the standard table listed 28–36.
+        </div>
+
+        <p>
+          A(n,d,w) denotes the maximum number of binary words of length n and weight w with pairwise Hamming
+          distance at least d. These numbers are collected in
+          <a href="https://aeb.win.tue.nl/codes/Andw.html" target="_blank" rel="noopener noreferrer">A. E. Brouwer's table of bounds for binary constant weight codes</a>,
+          where many entries are still open intervals. For n = 25, d = 12, w = 10 the table (consulted on
+          6 December 2026) gives 28–36: a 28-word code is known, and the upper bound 36 comes from the
+          semidefinite programming bound of Kim and Toan (IEEE Trans. Inform. Theory, 2013).
+        </p>
+        <p>
+          I have published a computer-assisted proof that no code with 29 words exists. The upper bound
+          therefore drops from 36 to 28 and the entry is closed.
+        </p>
+
+        <table>
+          <tr><th></th><th>Lower bound</th><th>Upper bound</th></tr>
+          <tr><td>Brouwer's table (6 December 2026)</td><td>28</td><td>36</td></tr>
+          <tr><td><strong>This work</strong></td><td>28</td><td><strong>28</strong></td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>How the proof goes</h2>
+        <h3>Step 1: at most 30, by hand</h3>
+        <p>
+          Regard a codeword as a 10-subset A of the 25 positions and attach to it the vector
+          x<sub>A</sub> = 1<sub>A</sub> − (2/5)·1. All these vectors lie in a 24-dimensional space, and since two
+          codewords share at most 4 positions, their inner products |A∩B| − 4 are never positive. The Gram
+          matrix therefore splits into connected components. A singular component has a one-dimensional kernel
+          spanned by a positive vector, and a short argument shows that it must contain at least five
+          codewords. If there are M codewords and k singular components, then M − k ≤ 24 and 5k ≤ M, hence
+          M ≤ 30. This needs no computer, and already improves the previous bound 36.
+        </p>
+        <h3>Step 2: 30 is impossible</h3>
+        <p>
+          A 30-word code would have to consist of six components of five words each. There are only 13 types
+          of such components. The six orthogonal projections onto the component spaces must add up to a fixed
+          matrix, and a small exact computation on their diagonal entries rules out every combination.
+        </p>
+        <h3>Step 3: 29 is impossible</h3>
+        <p>
+          A 29-word code has exactly five singular components. Components of six words cannot occur, and the
+          other small cases are excluded by exact computations. What remains is an
+          exhaustive finite computation over 28,431,871 weighted graphs on eight vertices, followed by a test
+          that puts the ninth codeword back. Both parts are carried out by two separately written programs,
+          which share the mathematical reduction and reach the same conclusion.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Check it yourself</h2>
+        <p>
+          Everything needed to verify the result is public: the proof text, all source code, the 28-word code,
+          the result lists and a log of a complete run.
+        </p>
+        <pre><code>git clone https://github.com/xuyao-zhang/A25-12-10-exact-28
+cd A25-12-10-exact-28
+python verify_exact.py</code></pre>
+        <p>
+          With Python 3.10+, NumPy and a C++20 compiler the replay takes about one minute and ends with
+          <code>VERIFIED: A(25,12,10) = 28</code>.
+        </p>
+        <ul>
+          <li>Archived version with DOI: <a href="https://doi.org/10.5281/zenodo.24893067" target="_blank" rel="noopener noreferrer">doi:10.5281/zenodo.24893067</a></li>
+          <li>Repository: <a href="https://github.com/xuyao-zhang/A25-12-10-exact-28" target="_blank" rel="noopener noreferrer">github.com/xuyao-zhang/A25-12-10-exact-28</a></li>
+          <li>Full proof: <a href="a25-12-10/proof_en.html">English</a> · <a href="a25-12-10/proof_zh.html">中文原文</a></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Status</h2>
+        <p>
+          The proof is computer-assisted and has not yet been peer reviewed. AI language models were used in
+          developing the proof, in writing the programs, and in preparing and translating the text; I take
+          full responsibility for the content. Step 1 can be checked by hand in a few minutes, and the
+          computations can be replayed by anyone. Independent checking is very welcome: please open an issue
+          on the repository or write to me.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Xuyao Zhang · Hosted on GitHub Pages</p>
+    </footer>
+  </div>
+</body>
+</html>
